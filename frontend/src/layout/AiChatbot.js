@@ -1,0 +1,11 @@
+import React, { useState } from 'react';
+import { MessageCircle, X, Bot } from 'lucide-react';
+
+export const AiChatbot = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [messages, setMessages] = useState([{ from: 'bot', text: 'Hello! I am Astra, your AI assistant. How can I help you with GRC today?' }]);
+    const [input, setInput] = useState('');
+    const handleSend = () => { if (!input.trim()) return; const newMessages = [...messages, { from: 'user', text: input }]; setMessages(newMessages); setInput(''); setTimeout(() => {setMessages([...newMessages, { from: 'bot', text: 'Thank you. Based on university policy 3.1, the procedure involves immediate notification to the IT Security department. Would you like me to draft an email?' }]);}, 1000); };
+    if (!isOpen) return <button onClick={() => setIsOpen(true)} className="fixed bottom-8 end-8 bg-indigo-600 text-white p-4 rounded-full shadow-lg hover:bg-indigo-700 transition-all duration-300 animate-bounce"><MessageCircle size={28} /></button>;
+    return (<div className="fixed bottom-8 end-8 w-96 h-[600px] bg-white rounded-xl shadow-2xl flex flex-col z-50 animate-chat-in"><div className="p-4 bg-indigo-600 text-white rounded-t-xl flex justify-between items-center"><h3 className="font-bold text-lg">Astra AI Assistant</h3><button onClick={() => setIsOpen(false)}><X /></button></div><div className="flex-1 p-4 overflow-y-auto space-y-4">{messages.map((msg, index) => (<div key={index} className={`flex items-start gap-2 ${msg.from === 'user' ? 'justify-end' : ''}`}>{msg.from === 'bot' && <div className="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white shrink-0"><Bot size={20} /></div>}<div className={`p-3 rounded-lg max-w-xs ${msg.from === 'user' ? 'bg-gray-200 text-gray-800' : 'bg-indigo-100 text-gray-900'}`}>{msg.text}</div></div>))}</div><div className="p-4 border-t flex gap-2"><input type="text" value={input} onChange={e => setInput(e.target.value)} onKeyPress={e => e.key === 'Enter' && handleSend()} placeholder="Ask Astra..." className="flex-1 p-2 border rounded-lg" /><button onClick={handleSend} className="px-4 py-2 bg-indigo-600 text-white rounded-lg">Send</button></div></div>);
+};
